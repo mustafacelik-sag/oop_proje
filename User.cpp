@@ -1,5 +1,5 @@
 // User.cpp
-// Mustafa Çelik [19:44, 27.12.2026, constructor, hesap kontrolü ve okuma fonksiyonu yazıldı]
+// Mustafa Çelik [19:15, 26.12.2026, constructor, hesap kontrolü ve okuma fonksiyonu yazıldı]
 
 #include "User.h"
 using namespace std;

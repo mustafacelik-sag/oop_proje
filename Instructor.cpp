@@ -1,5 +1,5 @@
 // Instructor.cpp
-// Mustafa Çelik [19:44, 27.12.2026, öğretim elemanı menüsü ve işlemleri yazıldı]
+// Mustafa Çelik [04:45, 26.12.2026, öğretim elemanı menüsü ve işlemleri yazıldı]
 
 #include "Instructor.h"
 #include "Department.h"

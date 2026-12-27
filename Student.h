@@ -1,5 +1,5 @@
 // Student.h
-// Mustafa Çelik [19:44, 27.12.2026, Student sınıfı yazıldı]
+// Mustafa Çelik [21:34, 25.12.2026, Student sınıfı yazıldı]
 
 #ifndef STUDENT_H
 #define STUDENT_H

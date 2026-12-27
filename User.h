@@ -1,5 +1,5 @@
 // User.h
-// Mustafa Çelik [19:44, 27.12.2026, User soyut sınıfı yazıldı]
+// Mustafa Çelik [15:32, 26.12.2026, User soyut sınıfı yazıldı]
 
 #ifndef USER_H
 #define USER_H
