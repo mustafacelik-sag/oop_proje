@@ -3,6 +3,8 @@
  * @author Emir Taha Aydın
  * @date 27.12.2026
  * @brief Course sınıfının metot gerçeklemeleri (implementasyonu).
+ *
+ * Mustafa Çelik [17:47, 28.12.2026, not listesindeki sütun kayması düzeltildi]
  */
 
 #include "Course.h"
@@ -11,6 +13,7 @@
 #include "Assessment.h"
 #include "GradingPolicy.h"
 #include "LetterGrading.h"
+#include <algorithm>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -18,6 +21,24 @@
 namespace {
     // Ondalıklı ağırlık toplamlarında kayan nokta (floating-point) hassasiyet toleransı
     const double WEIGHT_EPSILON = 1e-6;
+
+    // Yazının ekranda kapladığı karakter sayısı. Türkçe harfler UTF-8'de 2 byte
+    // olduğu için size() fazla sayıyor, devam byte'larını saymıyoruz.
+    int textWidth(const std::string& text) {
+        int count = 0;
+        for (size_t i = 0; i < text.size(); ++i) {
+            if ((text[i] & 0xC0) != 0x80) {
+                ++count;
+            }
+        }
+        return count;
+    }
+
+    // Yazının sonuna boşluk ekleyip istenen genişliğe tamamlar
+    std::string pad(const std::string& text, int width) {
+        int missing = width - textWidth(text);
+        return missing > 0 ? text + std::string(missing, ' ') : text;
+    }
 }
 
 // Dersi Open durumunda başlatır; politika verilmemişse varsayılan LetterGrading atar
@@ -258,13 +279,23 @@ void Course::printGradeList() const {
         return;
     }
 
+    // Uzun isimler yan sütuna taşmasın diye sütun genişlikleri isme göre ayarlanır
+    int nameWidth = 20;
+    for (size_t i = 0; i < enrollments.size(); ++i) {
+        nameWidth = std::max(nameWidth, textWidth(enrollments[i].getStudent()->getName()) + 2);
+    }
+    std::vector<int> widths;
+    for (size_t i = 0; i < assessments.size(); ++i) {
+        widths.push_back(std::max(10, textWidth(assessments[i]->getName()) + 2));
+    }
+
     // Tablo başlıkları
     std::cout << std::left
               << std::setw(8) << "No"
-              << std::setw(20) << "Ad Soyad";
+              << pad("Ad Soyad", nameWidth);
 
     for (size_t i = 0; i < assessments.size(); ++i) {
-        std::cout << std::setw(10) << assessments[i]->getName();
+        std::cout << pad(assessments[i]->getName(), widths[i]);
     }
 
     std::cout << std::setw(10) << "Ortalama"
@@ -279,11 +310,11 @@ void Course::printGradeList() const {
 
         std::cout << std::left
                   << std::setw(8) << s->getID()
-                  << std::setw(20) << s->getName();
+                  << pad(s->getName(), nameWidth);
 
         for (size_t j = 0; j < assessments.size(); ++j) {
             double sc = (j < e.getScores().size()) ? e.getScore(static_cast<int>(j)) : 0.0;
-            std::cout << std::setw(10) << sc;
+            std::cout << std::setw(widths[j]) << sc;
         }
 
         double shownAvg = (status == CourseStatus::Finalized)

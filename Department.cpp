@@ -1,5 +1,6 @@
 // 4. Uye Mehmet Can Gün
 // Tarih: 2026-12-28
+// Mustafa Çelik [19:28, 28.12.2026, ayni numara veya kullanici adiyla ikinci kayit engellendi]
 
 #include "Department.h"
 
@@ -32,6 +33,15 @@ void Department::addUser(User* user) {
     if (user == nullptr) {
         throw std::invalid_argument("Kullanici nesnesi bos olamaz.");
     }
+    // Kullanici numarasi ve kullanici adi benzersiz olmalidir.
+    for (User* u : users) {
+        if (u->getID() == user->getID()) {
+            throw std::invalid_argument("Bu kullanici numarasi zaten kayitli.");
+        }
+        if (u->getUsername() == user->getUsername()) {
+            throw std::invalid_argument("Bu kullanici adi zaten kullaniliyor.");
+        }
+    }
     users.push_back(user);
 }
 
@@ -39,6 +49,12 @@ void Department::addCourse(Course* course) {
     // Gecersiz ders isaretcisini reddeder.
     if (course == nullptr) {
         throw std::invalid_argument("Ders nesnesi bos olamaz.");
+    }
+    // Ders kimligi benzersiz olmalidir.
+    for (Course* c : courses) {
+        if (c->getID() == course->getID()) {
+            throw std::invalid_argument("Bu ders kimligi zaten kayitli.");
+        }
     }
     courses.push_back(course);
 }
