@@ -1,5 +1,6 @@
 // Instructor.cpp
 // Mustafa Çelik [04:45, 26.12.2026, öğretim elemanı menüsü ve işlemleri yazıldı]
+// Mustafa Çelik [19:10, 28.12.2026, politika değiştirince program kapanırken çökmesi düzeltildi]
 
 #include "Instructor.h"
 #include "Department.h"
@@ -109,19 +110,25 @@ void Instructor::addAssessment(Department& dept) {
 }
 
 void Instructor::changePolicy(Department& dept) {
-    // Politikaların kendi verisi yok, o yüzden bütün dersler aynı nesneyi kullanabilir.
-    // static oldukları için delete edilmemeleri gerekiyor.
-    static LetterGrading letterGrading;
-    static PassFailGrading passFailGrading;
-
     Course* c = askMyCourse(dept);
     int type = readNumber<int>("Politika (1-Harf notu, 2-Geçti/Kaldı): ");
+
+    GradingPolicy* p;
     if (type == 1)
-        c->setPolicy(&letterGrading);
+        p = new LetterGrading();
     else if (type == 2)
-        c->setPolicy(&passFailGrading);
+        p = new PassFailGrading();
     else
         throw invalid_argument("Geçersiz politika.");
+
+    // ders kabul ederse silme işi artık dersin, kabul etmezse biz siliyoruz
+    try {
+        c->setPolicy(p);
+    }
+    catch (...) {
+        delete p;
+        throw;
+    }
     cout << "Notlandırma politikası değiştirildi." << endl;
 }
 
